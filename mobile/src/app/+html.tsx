@@ -33,6 +33,13 @@ export default function Root({ children }: { children: ReactNode }) {
       <body {...bodyAttributes}>
         {children}
         {bodyNodes}
+
+        {/* Registers the offline cache + is part of what makes Chrome offer "Install". */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js'); }); }`,
+          }}
+        />
       </body>
     </html>
   );

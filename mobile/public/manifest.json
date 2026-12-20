@@ -4,6 +4,7 @@
   "description": "Réservez votre lavage auto en quelques secondes",
   "start_url": "/home",
   "id": "/home",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#f3f7ff",
   "theme_color": "#2563eb",
