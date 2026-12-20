@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "ClikSet",
+    "slug": "clikset-mobile",
+    "scheme": "clikset",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.clikset.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "ClikSet a besoin d'accéder à vos photos pour ajouter une image de votre véhicule.",
+          "cameraPermission": "ClikSet a besoin d'accéder à l'appareil photo pour prendre une photo de votre véhicule."
+        }
+      ],
+      "expo-font"
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a1235813-b76e-49c4-bf9c-c03039df328f"
+      }
+    },
+    "owner": "diarrabousso_dev"
+  }
+}

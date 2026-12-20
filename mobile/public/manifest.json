@@ -1,0 +1,15 @@
+{
+  "name": "ClikSet",
+  "short_name": "ClikSet",
+  "description": "Réservez votre lavage auto en quelques secondes",
+  "start_url": "/home",
+  "id": "/home",
+  "display": "standalone",
+  "background_color": "#f3f7ff",
+  "theme_color": "#2563eb",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "1024x1024", "type": "image/png", "purpose": "maskable" }
+  ]
+}

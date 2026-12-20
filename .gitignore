@@ -1,0 +1,27 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# misc
+.DS_Store
+*.pem
+
+# vercel
+.vercel/
+
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# logs
+*.log
+
+# Expo
+dist/
+.expo/
+
+# typescript
+*.tsbuildinfo

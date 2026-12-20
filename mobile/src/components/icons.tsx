@@ -1,0 +1,22 @@
+import Svg, { Path } from "react-native-svg";
+
+export function PinIcon({ size = 14, color = "#2563eb" }: { size?: number; color?: string }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 14 14" fill="none">
+      <Path
+        d="M11.6667 5.83333C11.6667 9.33333 7 12.8333 7 12.8333C7 12.8333 2.33333 9.33333 2.33333 5.83333C2.33333 4.59566 2.825 3.40867 3.70017 2.5335C4.57534 1.65833 5.76232 1.16667 7 1.16667C8.23768 1.16667 9.42466 1.65833 10.2998 2.5335C11.175 3.40867 11.6667 4.59566 11.6667 5.83333Z"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke={color}
+      />
+      <Path
+        d="M8.75 5.83333C8.75 6.79983 7.9665 7.58333 7 7.58333C6.0335 7.58333 5.25 6.79983 5.25 5.83333C5.25 4.86684 6.0335 4.08333 7 4.08333C7.9665 4.08333 8.75 4.86684 8.75 5.83333Z"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        stroke={color}
+      />
+    </Svg>
+  );
+}
