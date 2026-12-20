@@ -61,7 +61,7 @@ function ReservationActiveIcon() {
   );
 }
 
-function ProfileIcon() {
+function ProfileInactiveIcon() {
   return (
     <Svg width={20} height={20} viewBox="0 0 22 22" fill="none">
       <Path
@@ -77,6 +77,21 @@ function ProfileIcon() {
         strokeLinecap="round"
         strokeLinejoin="round"
         stroke="#2563EB"
+      />
+    </Svg>
+  );
+}
+
+function ProfileActiveIcon() {
+  return (
+    <Svg width={20} height={20} viewBox="0 0 22 22" fill="none">
+      <Path
+        d="M11 11C13.7614 11 16 8.76142 16 6C16 3.23858 13.7614 1 11 1C8.23858 1 6 3.23858 6 6C6 8.76142 8.23858 11 11 11Z"
+        fill="#2563EB"
+      />
+      <Path
+        d="M11 13C6 13 1 15.2941 1 20C1 20.5523 1.44772 21 2 21H20C20.5523 21 21 20.5523 21 20C21 15.2941 16 13 11 13Z"
+        fill="#2563EB"
       />
     </Svg>
   );
@@ -100,7 +115,7 @@ function TabIcon({ id, isActive }: { id: NavTab; isActive: boolean }) {
   if (id === "home") return isActive ? <HomeActiveIcon /> : <HomeInactiveIcon />;
   if (id === "bookings") return isActive ? <ReservationActiveIcon /> : <ReservationInactiveIcon />;
   if (id === "subscription") return <CreditCard size={22} color="#2563eb" fill="none" />;
-  return <ProfileIcon />;
+  return isActive ? <ProfileActiveIcon /> : <ProfileInactiveIcon />;
 }
 
 export function BottomNav({ active, onPlaceholder }: BottomNavProps) {

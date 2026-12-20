@@ -17,7 +17,7 @@ export default function Root({ children }: { children: ReactNode }) {
 
         {/* Chrome / Android: web app manifest makes the site installable like a native app. */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#2563eb" />
+        <meta name="theme-color" content="#0f1f3d" />
         <meta name="mobile-web-app-capable" content="yes" />
 
         {/* Safari / iOS: Safari ignores manifest.json for install metadata, these do the same job. */}
