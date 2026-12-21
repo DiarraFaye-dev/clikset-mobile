@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ChevronLeft, Camera, Car } from "lucide-react-native";
 import { PhotoSourceSheet } from "../../../components/PhotoSourceSheet";
+import { Toast } from "../../../components/Toast";
 import { addVehicle, VEHICLE_TYPE_LABEL, type VehicleType } from "../../../constants/vehicles";
+import { useToast } from "../../../hooks/useToast";
 
 const TYPES: VehicleType[] = ["moto", "auto", "minibus"];
 
@@ -17,30 +19,43 @@ export default function AddVehicleScreen() {
   const [name, setName] = useState("");
   const [plate, setPlate] = useState("");
   const [sheetVisible, setSheetVisible] = useState(false);
+  const { message, showToast } = useToast();
 
   const goBack = () => router.back();
 
+  // On web, the crop UI decodes the full-resolution photo into a canvas —
+  // some Android phones can't allocate enough memory for that, so skip it there.
+  const allowsEditing = Platform.OS !== "web";
+
   const pickFromLibrary = async () => {
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (!permission.granted) return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [4, 3],
-      quality: 0.8,
-    });
-    if (!result.canceled) setPhotoUri(result.assets[0].uri);
+    try {
+      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) return;
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing,
+        aspect: [4, 3],
+        quality: 0.8,
+      });
+      if (!result.canceled) setPhotoUri(result.assets[0].uri);
+    } catch {
+      showToast("Impossible de charger la photo, réessayez");
+    }
   };
 
   const pickFromCamera = async () => {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
-    if (!permission.granted) return;
-    const result = await ImagePicker.launchCameraAsync({
-      allowsEditing: true,
-      aspect: [4, 3],
-      quality: 0.8,
-    });
-    if (!result.canceled) setPhotoUri(result.assets[0].uri);
+    try {
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) return;
+      const result = await ImagePicker.launchCameraAsync({
+        allowsEditing,
+        aspect: [4, 3],
+        quality: 0.8,
+      });
+      if (!result.canceled) setPhotoUri(result.assets[0].uri);
+    } catch {
+      showToast("Impossible de prendre la photo, réessayez");
+    }
   };
 
   const canSave = type !== null && name.trim().length > 0 && plate.trim().length > 0;
@@ -189,6 +204,8 @@ export default function AddVehicleScreen() {
           pickFromLibrary();
         }}
       />
+
+      <Toast message={message} />
     </>
   );
 }
