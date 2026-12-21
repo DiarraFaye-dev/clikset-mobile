@@ -6,6 +6,7 @@ import * as ImagePicker from "expo-image-picker";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { InstallPrompt } from "../components/InstallPrompt";
 import { addVehicleFromPhoto } from "../constants/vehicles";
 
 export default function RootLayout() {
@@ -30,6 +31,7 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <StatusBar style="light" />
       <Stack screenOptions={{ headerShown: false }} />
+      <InstallPrompt />
     </SafeAreaProvider>
   );
 }
