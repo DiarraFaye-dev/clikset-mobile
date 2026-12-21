@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Svg, { Path } from "react-native-svg";
@@ -115,7 +115,10 @@ export default function TicketScreen() {
   return (
     <>
       <View className="flex-1 bg-bg-light">
-        <View className="flex-1" style={{ paddingHorizontal: 20, paddingTop: 8 + insets.top, gap: 10 }}>
+        <ScrollView
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8 + insets.top, paddingBottom: 12, gap: 10 }}
+          showsVerticalScrollIndicator={false}
+        >
           <Pressable
             onPress={() => router.push("/home")}
             className="h-10 w-10 items-center justify-center self-start rounded-full border border-border-light bg-white active:opacity-80"
@@ -197,7 +200,7 @@ export default function TicketScreen() {
               <Text className="text-center text-xs text-text-muted">À utiliser si le scan du QR code échoue.</Text>
             </View>
           </View>
-        </View>
+        </ScrollView>
 
         <View
           className="gap-3 border-t"
