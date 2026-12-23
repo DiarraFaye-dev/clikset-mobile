@@ -107,7 +107,7 @@ function HomeScreenInner() {
   return (
     <>
       <AppScreenLayout active="home" onPlaceholder={showToast}>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 pb-4">
           <div className="flex flex-row items-center gap-3">
             <div className="min-w-0 flex-1">
               <h1 className="text-[22px] font-bold text-secondary">
