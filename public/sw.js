@@ -1,4 +1,4 @@
-const CACHE_NAME = "clikset-cache-v1";
+const CACHE_NAME = "clikset-cache-v2";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
@@ -17,7 +17,8 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
   const url = new URL(event.request.url);
-  const isImmutableAsset = url.pathname.startsWith("/_expo/static/");
+  // Next.js serves its build output (content-hashed, safe to cache forever) under /_next/static/.
+  const isImmutableAsset = url.pathname.startsWith("/_next/static/");
 
   if (isImmutableAsset) {
     // Content-hashed filenames never change, so cache-first is safe and fast.
