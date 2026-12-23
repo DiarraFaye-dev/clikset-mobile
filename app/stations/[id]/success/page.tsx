@@ -1,14 +1,13 @@
 "use client";
 
 import { Suspense, useEffect, useRef } from "react";
-import Image from "next/image";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { BigCheckIcon } from "@/components/icons";
+import { Notification } from "@/components/Notification";
 import { addBooking } from "@/lib/constants/bookings";
 import { formatFcfa, getStationById } from "@/lib/constants/stations";
 import { safeBottom, safeTop } from "@/lib/safe-area";
 import { buildQuery } from "@/lib/nav";
-import appIcon from "../../../../assets/images/notification-icon.png";
 
 function SuccessScreenInner() {
   const router = useRouter();
@@ -59,24 +58,15 @@ function SuccessScreenInner() {
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
       <div className="flex-1 flex flex-col gap-4" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: safeTop(16) }}>
-        <div
-          className="flex flex-row gap-3 rounded-[18px] border border-border-light bg-white px-3.5 py-3"
-          style={{ boxShadow: "0 6px 16px rgba(0,0,0,0.12)" }}
-        >
-          <Image src={appIcon} alt="" width={30} height={30} className="rounded-[7.5px] object-cover" />
-          <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-            <div className="flex flex-row items-center gap-1.5">
-              <span className="flex-1 text-[11px] font-semibold text-text-muted">CLIKSET</span>
-              <span className="text-[11px] text-placeholder">maintenant</span>
-            </div>
-            <span className="text-sm font-bold text-secondary">Paiement reçu · {formatFcfa(totalAmount)}</span>
-            <span className="text-[13px] text-text-muted">
-              {datePart && timePart
-                ? `Votre réservation du ${datePart} à ${timePart} est confirmée.`
-                : "Votre réservation est confirmée."}
-            </span>
-          </div>
-        </div>
+        <Notification
+          title={`Paiement reçu · ${formatFcfa(totalAmount)}`}
+          time="maintenant"
+          message={
+            datePart && timePart
+              ? `Votre réservation du ${datePart} à ${timePart} est confirmée.`
+              : "Votre réservation est confirmée."
+          }
+        />
 
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
           <div className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-[#16a34a]">

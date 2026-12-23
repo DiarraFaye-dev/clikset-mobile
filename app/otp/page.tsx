@@ -1,11 +1,11 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AuthScreenLayout } from "@/components/AuthScreenLayout";
 import { Button } from "@/components/Button";
 import { Keypad } from "@/components/Keypad";
+import { Notification } from "@/components/Notification";
 import { OtpBoxes } from "@/components/OtpBoxes";
 import { Toast } from "@/components/Toast";
 import { useDigitInput } from "@/hooks/useDigitInput";
@@ -14,7 +14,6 @@ import { useToast } from "@/hooks/useToast";
 import { OTP_LENGTH, RESEND_SECONDS } from "@/lib/constants/auth";
 import { safeTop } from "@/lib/safe-area";
 import { buildQuery } from "@/lib/nav";
-import appIcon from "../../assets/images/notification-icon.png";
 
 const DEFAULT_PHONE = "+221 77 000 00 00";
 
@@ -144,19 +143,11 @@ function OtpScreenInner() {
                 transform: `translateY(${notificationVisible ? 0 : -60}px)`,
               }}
             >
-              <div
-                className="flex flex-row gap-2.5 rounded-[20px] border border-[#e0e8f5] bg-white p-3"
-                style={{ boxShadow: "0 6px 16px rgba(15,31,61,0.18)" }}
-              >
-                <Image src={appIcon} alt="" width={30} height={30} className="rounded-[7.5px] object-cover" />
-                <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                  <span className="text-[11px] font-medium text-text-muted">MESSAGES · maintenant</span>
-                  <span className="text-sm font-semibold text-secondary">ClikSet</span>
-                  <span className="text-[13px] leading-[17px] text-secondary">
-                    Votre code de vérification est {notification.code}. Ne le partagez avec personne.
-                  </span>
-                </div>
-              </div>
+              <Notification
+                title="ClikSet"
+                time="maintenant"
+                message={`Votre code de vérification est ${notification.code}. Ne le partagez avec personne.`}
+              />
             </div>
           )
         }
