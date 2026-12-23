@@ -29,7 +29,7 @@ export default function StationsScreen() {
             >
               <ChevronLeft size={22} color="#0f1f3d" />
             </button>
-            <h1 className="flex-1 text-[20px] font-bold text-secondary">Choisir une station</h1>
+            <h1 className="flex-1 text-[18px] font-bold text-secondary">Choisir une station</h1>
           </div>
 
           <div className="flex flex-row items-center gap-1.5">
@@ -40,11 +40,11 @@ export default function StationsScreen() {
 
         <div
           className="min-h-0 flex-1 overflow-y-auto"
-          style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 10, paddingBottom: BOTTOM_NAV_HEIGHT }}
+          style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 10, paddingBottom: `calc(${BOTTOM_NAV_HEIGHT} + 16px)` }}
         >
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-row items-center gap-2.5 rounded-[14px] border border-border-light bg-white px-4 py-3.5">
-              <Search size={20} color="#94a3b8" />
+          <div className="flex flex-col gap-3.5">
+            <div className="flex flex-row items-center gap-2 rounded-[14px] border border-border-light bg-white px-3.5 py-3">
+              <Search size={18} color="#94a3b8" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -64,22 +64,22 @@ export default function StationsScreen() {
               </button>
             </div>
 
-            <h2 className="text-[15px] font-semibold text-secondary">Stations à proximité</h2>
+            <h2 className="text-[14px] font-semibold text-secondary">Stations à proximité</h2>
 
             {STATIONS.map((station) => (
               <Link
                 key={station.id}
                 href={`/stations/${station.id}`}
-                className="flex flex-col gap-2.5 rounded-2xl border border-border-light bg-white p-4 active:opacity-90"
+                className="flex flex-col gap-2 rounded-2xl border border-border-light bg-white p-3.5 active:opacity-90"
               >
-                <div className="relative h-[110px] w-full overflow-hidden rounded-xl">
+                <div className="relative h-[92px] w-full overflow-hidden rounded-xl">
                   <Image src={station.photo} alt={station.name} fill className="object-cover" />
                 </div>
 
                 <div className="flex flex-row items-center gap-2">
-                  <span className="flex-1 text-base font-semibold text-secondary">{station.name}</span>
+                  <span className="flex-1 text-[15px] font-semibold text-secondary">{station.name}</span>
                   <span
-                    className={`rounded-[10px] px-2 py-[3px] text-[11px] font-semibold ${
+                    className={`rounded-[10px] px-2 py-[3px] text-[10px] font-semibold ${
                       station.availability === "available" ? "bg-[#dcfce7] text-[#16a34a]" : "bg-[#fef3c7] text-[#d97706]"
                     }`}
                   >
@@ -88,17 +88,17 @@ export default function StationsScreen() {
                 </div>
 
                 <div className="flex flex-row items-center gap-1.5">
-                  <MapPin size={14} color="#5b6b82" />
-                  <span className="text-[13px] text-text-muted">{station.distanceKm}</span>
+                  <MapPin size={13} color="#5b6b82" />
+                  <span className="text-xs text-text-muted">{station.distanceKm}</span>
                   <span className="w-2.5" />
-                  <Clock size={14} color="#5b6b82" />
-                  <span className="text-[13px] text-text-muted">{station.waitMinutes}</span>
+                  <Clock size={13} color="#5b6b82" />
+                  <span className="text-xs text-text-muted">{station.waitMinutes}</span>
                 </div>
 
                 <div className="flex flex-row items-center gap-1.5">
-                  <span className="flex-1 text-[15px] font-semibold text-action">{station.priceFrom}</span>
-                  <Star size={14} color="#f59e0b" fill="#f59e0b" />
-                  <span className="text-[13px] font-medium text-secondary">{station.rating}</span>
+                  <span className="flex-1 text-sm font-semibold text-action">{station.priceFrom}</span>
+                  <Star size={13} color="#f59e0b" fill="#f59e0b" />
+                  <span className="text-xs font-medium text-secondary">{station.rating}</span>
                 </div>
               </Link>
             ))}
