@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft } from "lucide-react";
-import { BOTTOM_NAV_HEIGHT, BottomNav } from "@/components/BottomNav";
 import { formatFcfa } from "@/lib/constants/stations";
-import { safeTop } from "@/lib/safe-area";
+import { safeBottom, safeTop } from "@/lib/safe-area";
 import { buildQuery } from "@/lib/nav";
 
 const STATIONS = ["Avenir Lavage", "Thiaroye Route", "Rufisque Marché"];
@@ -95,7 +94,7 @@ export default function SubscriptionScreen() {
 
       <div
         className="min-h-0 flex-1 overflow-y-auto"
-        style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 2, paddingBottom: `calc(${BOTTOM_NAV_HEIGHT} + 84px)` }}
+        style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 2, paddingBottom: safeBottom(84) }}
       >
         <div className="flex flex-col gap-3.5">
           <p className="text-[13px] text-text-muted">
@@ -169,10 +168,10 @@ export default function SubscriptionScreen() {
         </div>
       </div>
 
-      {/* Own fixed action bar, stacked directly above the nav bar (never overlapping/hiding it). */}
+      {/* Own fixed action bar, pinned to the bottom of the screen. */}
       <div
-        className="fixed left-1/2 z-40 flex w-full max-w-[402px] -translate-x-1/2 flex-col border-t border-border-light bg-bg-light"
-        style={{ bottom: BOTTOM_NAV_HEIGHT, paddingTop: 16, paddingBottom: 16, paddingLeft: 20, paddingRight: 20 }}
+        className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[402px] -translate-x-1/2 flex-col border-t border-border-light bg-bg-light"
+        style={{ paddingTop: 16, paddingBottom: safeBottom(16), paddingLeft: 20, paddingRight: 20 }}
       >
         <button
           type="button"
@@ -183,8 +182,6 @@ export default function SubscriptionScreen() {
           <span className="text-[15px] font-semibold text-white">Choisir {selectedPlan.name}</span>
         </button>
       </div>
-
-      <BottomNav active="subscription" onPlaceholder={() => {}} />
     </div>
   );
 }
