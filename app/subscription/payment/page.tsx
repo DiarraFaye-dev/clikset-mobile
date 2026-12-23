@@ -50,7 +50,7 @@ function SubscriptionPaymentScreenInner() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
+    <div className="flex min-h-dvh flex-1 flex-col overflow-hidden bg-bg-light">
       <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
         <button
           type="button"
@@ -62,7 +62,15 @@ function SubscriptionPaymentScreenInner() {
         <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Paiement de l&apos;abonnement</h1>
       </div>
 
-      <div className="flex-1 flex flex-col gap-3.5" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 4 }}>
+      <div
+        className="min-h-0 flex-1 overflow-y-auto flex flex-col gap-3.5"
+        style={{
+          paddingLeft: "clamp(16px, 5vw, 20px)",
+          paddingRight: "clamp(16px, 5vw, 20px)",
+          paddingTop: 4,
+          paddingBottom: safeBottom(115),
+        }}
+      >
         <div className="flex flex-col gap-1 rounded-2xl bg-[#25285a] px-4 py-3.5">
           <span className="text-[11px] font-semibold text-[#60a5fa]">ABONNEMENT MENSUEL</span>
           <span className="text-[17px] font-bold text-white">
@@ -151,7 +159,11 @@ function SubscriptionPaymentScreenInner() {
         </p>
       </div>
 
-      <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
+      {/* Own fixed action bar, pinned to the bottom of the screen; content scrolls behind it. */}
+      <div
+        className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 flex-col border-t border-border-light bg-bg-light"
+        style={{ paddingTop: 22, paddingBottom: safeBottom(24), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)" }}
+      >
         <button
           type="button"
           disabled={paying}
