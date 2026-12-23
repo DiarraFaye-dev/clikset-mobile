@@ -247,7 +247,13 @@ function HomeScreenInner() {
                     }`}
                   >
                     <div className="min-w-0">
-                      <span className="block text-[15px] font-medium text-secondary">{item.title}</span>
+                      <span
+                        className={`block font-medium text-secondary ${
+                          item.title === "Réserver votre premier lavage" ? "text-[13px]" : "text-[15px]"
+                        }`}
+                      >
+                        {item.title}
+                      </span>
                       <span className="mt-0.5 block text-xs text-text-muted">{item.subtitle}</span>
                     </div>
                     {item.done ? (
