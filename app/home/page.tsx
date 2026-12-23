@@ -80,7 +80,7 @@ function HomeScreenInner() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [durationLabel, setDurationLabel] = useState("14 s");
+  const [durationLabel, setDurationLabel] = useState("14\u00A0s");
 
   useEffect(() => {
     setUserName(getCurrentUserName());
@@ -175,7 +175,7 @@ function HomeScreenInner() {
               preload="metadata"
               onLoadedMetadata={(e) => {
                 const seconds = Math.round(e.currentTarget.duration);
-                if (Number.isFinite(seconds)) setDurationLabel(`${seconds} s`);
+                if (Number.isFinite(seconds)) setDurationLabel(`${seconds}\u00A0s`);
               }}
               onTimeUpdate={(e) => {
                 const { currentTime, duration } = e.currentTarget;
