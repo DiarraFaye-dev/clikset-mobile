@@ -70,8 +70,8 @@ function ProfileIcon() {
   );
 }
 
-// "Barre action" height per the Figma spec: border-top 1 + paddingTop 22 + pill 62 + paddingBottom 24 = 109px, plus the device's safe area.
-export const BOTTOM_NAV_HEIGHT = "calc(109px + env(safe-area-inset-bottom, 0px))";
+// "Barre action" height: border-top 1 + paddingTop 16 + pill 54 + paddingBottom 18 = 89px, plus the device's safe area.
+export const BOTTOM_NAV_HEIGHT = "calc(89px + env(safe-area-inset-bottom, 0px))";
 
 const TABS: { id: NavTab; label: string; tabWidth: number }[] = [
   { id: "home", label: "Accueil", tabWidth: 72 },
@@ -100,11 +100,11 @@ export function BottomNav({ active, onPlaceholder }: BottomNavProps) {
   return (
     <div
       className="fixed bottom-0 left-1/2 z-50 flex w-full max-w-[402px] -translate-x-1/2 items-center justify-center border-t border-[#e1e8f5] bg-white"
-      style={{ paddingTop: 22, paddingLeft: 20, paddingRight: 20, paddingBottom: safeBottom(24) }}
+      style={{ paddingTop: 16, paddingLeft: 20, paddingRight: 20, paddingBottom: safeBottom(18) }}
     >
       <div
-        className="flex w-full flex-row items-center justify-center gap-[10px] overflow-hidden rounded-[31px] border border-[#dbeafe] bg-white"
-        style={{ paddingLeft: 24, paddingRight: 24, height: 62, maxWidth: 382 }}
+        className="flex w-full flex-row items-center justify-center gap-[10px] overflow-hidden rounded-[27px] border border-[#dbeafe] bg-white"
+        style={{ paddingLeft: 24, paddingRight: 24, height: 54, maxWidth: 382 }}
       >
         {TABS.map(({ id, label, tabWidth }) => {
           const isActive = id === active;
@@ -119,11 +119,11 @@ export function BottomNav({ active, onPlaceholder }: BottomNavProps) {
                 else onPlaceholder(`Écran "${label}" à venir`);
               }}
               className="flex flex-col items-center justify-center gap-1"
-              style={{ width: tabWidth, height: 52 }}
+              style={{ width: tabWidth, height: 46 }}
             >
               <div
                 className={`flex items-center justify-center rounded-full ${isActive ? "bg-[#dbeafe]" : ""}`}
-                style={{ width: 68, height: 34 }}
+                style={{ width: 60, height: 30 }}
               >
                 <TabIcon id={id} />
               </div>
