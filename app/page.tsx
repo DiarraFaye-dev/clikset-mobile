@@ -136,7 +136,7 @@ export default function SplashScreen() {
       >
         <div
           className="flex h-full flex-col items-center px-5"
-          style={{ paddingTop: 250, paddingBottom: safeBottom(40) }}
+          style={{ paddingTop: 220, paddingBottom: safeBottom(40) }}
         >
           <Logo width={LOGO_WIDTH} height={LOGO_HEIGHT} />
           <p className="mt-3 max-w-full text-center text-base text-[#dbebff]">
