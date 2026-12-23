@@ -153,11 +153,11 @@ function HomeScreenInner() {
                   <button
                     type="button"
                     onClick={() => router.push("/stations")}
-                    className="mt-0.5 flex flex-row items-center justify-center gap-2.5 rounded-[14px] bg-action px-5 py-[17px] active:opacity-80"
+                    className="mt-0.5 flex flex-row items-center justify-center gap-2 rounded-[14px] bg-action px-5 py-3 active:opacity-80"
                     style={{ boxShadow: "0 4px 12px rgba(0,0,0,0.2)" }}
                   >
-                    <IconCalendar size={22} color="white" />
-                    <span className="text-[17px] font-bold text-white">Réserver mon premier lavage</span>
+                    <IconCalendar size={18} color="white" />
+                    <span className="text-[15px] font-bold text-white">Réserver mon premier lavage</span>
                   </button>
                 </>
               )}
