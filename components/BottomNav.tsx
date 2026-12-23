@@ -19,7 +19,29 @@ function HomeIcon() {
   );
 }
 
+function HomeIconActive() {
+  return (
+    <svg width={22} height={20} viewBox="0 0 22 20" fill="none">
+      <path
+        d="M1 9.47059L11 1L21 9.47059V18C21 18.5523 20.5523 19 20 19H2C1.44772 19 1 18.5523 1 18V9.47059Z"
+        fill="#2563EB"
+      />
+    </svg>
+  );
+}
+
 function ReservationIcon() {
+  return (
+    <svg width={20} height={22} viewBox="0 0 20 22" fill="none">
+      <rect x="1" y="4" width="18" height="17" rx="2.5" stroke="#2563EB" strokeWidth={2} />
+      <path d="M1 9H19" strokeWidth={2} stroke="#2563EB" />
+      <path d="M5.5 1V5.5" strokeWidth={2} strokeLinecap="round" stroke="#2563EB" />
+      <path d="M14.5 1V5.5" strokeWidth={2} strokeLinecap="round" stroke="#2563EB" />
+    </svg>
+  );
+}
+
+function ReservationIconActive() {
   return (
     <svg width={20} height={22} viewBox="0 0 20 22" fill="none">
       <path
@@ -49,6 +71,15 @@ function CardIcon() {
   );
 }
 
+function CardIconActive() {
+  return (
+    <svg width={25} height={20} viewBox="0 0 25 20" fill="none">
+      <rect x="0" y="0" width="25" height="20" rx="3.33" fill="#2563EB" />
+      <rect x="0" y="7.5" width="25" height="3.5" fill="#DBEAFE" />
+    </svg>
+  );
+}
+
 function ProfileIcon() {
   return (
     <svg width={20} height={20} viewBox="0 0 22 22" fill="none">
@@ -70,6 +101,15 @@ function ProfileIcon() {
   );
 }
 
+function ProfileIconActive() {
+  return (
+    <svg width={20} height={20} viewBox="0 0 22 22" fill="none">
+      <circle cx="11" cy="6" r="4.5" fill="#2563EB" />
+      <path d="M1 21C1 16.2941 6 13.9412 11 13.9412C16 13.9412 21 16.2941 21 21H1Z" fill="#2563EB" />
+    </svg>
+  );
+}
+
 // "Barre action" height: border-top 1 + paddingTop 22 + pill 54 + paddingBottom 24 = 101px, plus the device's safe area.
 export const BOTTOM_NAV_HEIGHT = "calc(101px + env(safe-area-inset-bottom, 0px))";
 
@@ -87,11 +127,11 @@ const ROUTES: Record<NavTab, "/home" | "/stations" | "/subscription" | "/profile
   profile: "/profile",
 };
 
-function TabIcon({ id }: { id: NavTab }) {
-  if (id === "home") return <HomeIcon />;
-  if (id === "bookings") return <ReservationIcon />;
-  if (id === "subscription") return <CardIcon />;
-  return <ProfileIcon />;
+function TabIcon({ id, isActive }: { id: NavTab; isActive: boolean }) {
+  if (id === "home") return isActive ? <HomeIconActive /> : <HomeIcon />;
+  if (id === "bookings") return isActive ? <ReservationIconActive /> : <ReservationIcon />;
+  if (id === "subscription") return isActive ? <CardIconActive /> : <CardIcon />;
+  return isActive ? <ProfileIconActive /> : <ProfileIcon />;
 }
 
 export function BottomNav({ active, onPlaceholder }: BottomNavProps) {
@@ -125,7 +165,7 @@ export function BottomNav({ active, onPlaceholder }: BottomNavProps) {
                 className={`flex shrink-0 items-center justify-center rounded-full ${isActive ? "bg-[#dbeafe]" : ""}`}
                 style={{ width: 60, height: 30 }}
               >
-                <TabIcon id={id} />
+                <TabIcon id={id} isActive={isActive} />
               </div>
               <span className="whitespace-nowrap text-[10px] font-semibold text-action">{label}</span>
             </button>
