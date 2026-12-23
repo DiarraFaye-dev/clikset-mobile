@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, Clock, MapPin, Search, Star } from "lucide-react";
-import { BOTTOM_NAV_HEIGHT, BottomNav } from "@/components/BottomNav";
+import { BOTTOM_NAV_CLEARANCE, BottomNav } from "@/components/BottomNav";
 import { Toast } from "@/components/Toast";
 import { PinIcon } from "@/components/icons";
 import { useToast } from "@/hooks/useToast";
@@ -40,7 +40,7 @@ export default function StationsScreen() {
 
         <div
           className="min-h-0 flex-1 overflow-y-auto"
-          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: `calc(${BOTTOM_NAV_HEIGHT} + 16px)` }}
+          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: BOTTOM_NAV_CLEARANCE }}
         >
           <div className="flex flex-col gap-3.5">
             <div className="flex flex-row items-center gap-2 rounded-[14px] border border-border-light bg-white px-3.5 py-3">

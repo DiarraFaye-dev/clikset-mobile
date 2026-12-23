@@ -94,7 +94,7 @@ export default function SubscriptionScreen() {
 
       <div
         className="min-h-0 flex-1 overflow-y-auto"
-        style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 2, paddingBottom: safeBottom(100) }}
+        style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 2, paddingBottom: safeBottom(115) }}
       >
         <div className="flex flex-col gap-3.5">
           <p className="text-[13px] text-text-muted">

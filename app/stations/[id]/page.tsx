@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ChevronLeft, Clock, MapPin, Star } from "lucide-react";
-import { BOTTOM_NAV_HEIGHT, BottomNav } from "@/components/BottomNav";
+import { BOTTOM_NAV_CLEARANCE, BottomNav } from "@/components/BottomNav";
 import { Toast } from "@/components/Toast";
 import { useToast } from "@/hooks/useToast";
 import {
@@ -45,7 +45,7 @@ export default function StationDetailScreen() {
 
         <div
           className="min-h-0 flex-1 overflow-y-auto"
-          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: BOTTOM_NAV_HEIGHT }}
+          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: BOTTOM_NAV_CLEARANCE }}
         >
           <div className="flex flex-col gap-4">
             <div className="relative aspect-[13/5] w-full overflow-hidden rounded-2xl">

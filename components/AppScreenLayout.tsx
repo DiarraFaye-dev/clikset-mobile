@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { safeTop } from "@/lib/safe-area";
-import { BOTTOM_NAV_HEIGHT, BottomNav } from "./BottomNav";
+import { BOTTOM_NAV_CLEARANCE, BottomNav } from "./BottomNav";
 
 type NavTab = "home" | "bookings" | "subscription" | "profile";
 
@@ -19,7 +19,7 @@ export function AppScreenLayout({ active, children, onPlaceholder }: AppScreenLa
           paddingTop: safeTop(8),
           paddingLeft: "clamp(16px, 5vw, 20px)",
           paddingRight: "clamp(16px, 5vw, 20px)",
-          paddingBottom: BOTTOM_NAV_HEIGHT,
+          paddingBottom: BOTTOM_NAV_CLEARANCE,
         }}
       >
         {children}

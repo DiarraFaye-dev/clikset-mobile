@@ -112,6 +112,8 @@ function ProfileIconActive() {
 
 // "Barre action" height: border-top 1 + paddingTop 22 + pill 54 + paddingBottom 24 = 101px, plus the device's safe area.
 export const BOTTOM_NAV_HEIGHT = "calc(101px + env(safe-area-inset-bottom, 0px))";
+// Scroll content clearance: nav height plus a visible gap so the last section never touches the bar.
+export const BOTTOM_NAV_CLEARANCE = `calc(${BOTTOM_NAV_HEIGHT} + 16px)`;
 
 const TABS: { id: NavTab; label: string }[] = [
   { id: "home", label: "Accueil" },
