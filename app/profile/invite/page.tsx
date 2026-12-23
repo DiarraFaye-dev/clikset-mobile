@@ -99,7 +99,7 @@ export default function InviteScreen() {
   return (
     <>
       <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
           <button
             type="button"
             onClick={goBack}
@@ -109,7 +109,7 @@ export default function InviteScreen() {
           </button>
         </div>
 
-        <div className="flex-1 flex flex-col gap-3.5" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 2 }}>
+        <div className="flex-1 flex flex-col gap-3.5" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 2 }}>
           <h1 className="text-[26px] font-bold text-secondary">Inviter un proche</h1>
           <p className="text-sm text-text-muted">
             Partagez ClikSet avec un proche pour qu&rsquo;il réserve son lavage en quelques secondes.
@@ -157,7 +157,7 @@ export default function InviteScreen() {
           </button>
         </div>
 
-        <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: 20, paddingRight: 20, paddingTop: 16, paddingBottom: safeBottom(20) }}>
+        <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
           <button type="button" onClick={shareMainLink} className="flex w-full items-center justify-center rounded-[14px] bg-action py-4 active:opacity-80">
             <span className="text-base font-semibold text-white">Partager mon lien</span>
           </button>

@@ -44,7 +44,7 @@ function TicketScreenInner() {
       <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
         <div
           className="flex-1 overflow-y-auto"
-          style={{ paddingLeft: 20, paddingRight: 20, paddingTop: safeTop(8), paddingBottom: 12 }}
+          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: safeTop(8), paddingBottom: 12 }}
         >
           <div className="flex flex-col gap-2.5">
             <Link
@@ -56,7 +56,7 @@ function TicketScreenInner() {
 
             <div className="flex flex-row items-center gap-3">
               <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                <h1 className="text-[20px] font-bold text-secondary">Lavage terminé</h1>
+                <h1 className="text-[clamp(18px,5vw,20px)] font-bold text-secondary">Lavage terminé</h1>
                 <p className="text-[13px] text-text-muted">Ticket de votre lavage du {datePart || "—"}</p>
               </div>
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#16a34a]">
@@ -126,7 +126,7 @@ function TicketScreenInner() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t" style={{ borderColor: "#e1e8f5", paddingLeft: 20, paddingRight: 20, paddingTop: 16, paddingBottom: safeBottom(20) }}>
+        <div className="flex flex-col gap-3 border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
           <Link href="/reservations" className="flex items-center justify-center rounded-[14px] bg-action py-4 active:opacity-80">
             <span className="text-base font-semibold text-white">Voir mes réservations</span>
           </Link>

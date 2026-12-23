@@ -48,9 +48,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-slate-100 font-sans">
         {/* Plain (non-positioned, non-contain) wrapper: it only caps/centers the page width.
             Fixed-position bars (nav, toasts, action bars) stay anchored to the real viewport —
-            each centers itself independently with left-1/2 + max-w-[402px] + -translate-x-1/2,
-            so they're always visible without relying on this wrapper as a containing block. */}
-        <div className="relative mx-auto w-full max-w-[402px] bg-white">{children}</div>
+            each centers itself independently with left-1/2 + max-w-[430px] + -translate-x-1/2,
+            so they're always visible without relying on this wrapper as a containing block.
+            No screen below fixes a px width: everything scales between 320px and 430px, then
+            stays centered (this wrapper + bg-slate-100 on body) on tablet/desktop. */}
+        <div className="relative mx-auto w-full max-w-[430px] bg-white">{children}</div>
         <InstallPrompt />
         <script
           dangerouslySetInnerHTML={{

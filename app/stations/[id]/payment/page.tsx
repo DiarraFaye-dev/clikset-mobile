@@ -73,7 +73,7 @@ function PaymentScreenInner() {
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-      <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+      <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
         <button
           type="button"
           onClick={() => router.back()}
@@ -81,29 +81,29 @@ function PaymentScreenInner() {
         >
           <ChevronLeft size={22} color="#0f1f3d" />
         </button>
-        <h1 className="flex-1 text-[20px] font-bold text-secondary">Paiement</h1>
+        <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Paiement</h1>
       </div>
 
-      <div className="flex-1 flex flex-col gap-3.5" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 8 }}>
+      <div className="flex-1 flex flex-col gap-3.5" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 8 }}>
         <div className="flex flex-col gap-2.5 rounded-2xl border border-border-light bg-white p-4">
-          <div className="flex flex-row items-center gap-2">
+          <div className="flex flex-row items-center justify-between gap-3">
             <span className="flex-1 text-sm text-text-muted">{services || "—"}</span>
-            <span className="text-sm font-semibold text-secondary">{station.name}</span>
+            <span className="min-w-0 text-right text-sm font-semibold text-secondary">{station.name}</span>
           </div>
           <div className="h-px bg-border-light" />
-          <div className="flex flex-row items-center gap-2">
+          <div className="flex flex-row items-center justify-between gap-3">
             <span className="flex-1 text-sm text-text-muted">Véhicule</span>
-            <span className="text-sm font-semibold text-secondary">{vehicle || "—"}</span>
+            <span className="min-w-0 text-right text-sm font-semibold text-secondary">{vehicle || "—"}</span>
           </div>
           <div className="h-px bg-border-light" />
-          <div className="flex flex-row items-center gap-2">
+          <div className="flex flex-row items-center justify-between gap-3">
             <span className="flex-1 text-sm text-text-muted">Date et heure</span>
-            <span className="text-sm font-semibold text-secondary">{dateTime || "—"}</span>
+            <span className="min-w-0 text-right text-sm font-semibold text-secondary">{dateTime || "—"}</span>
           </div>
           <div className="h-px bg-border-light" />
-          <div className="flex flex-row items-center gap-2">
+          <div className="flex flex-row items-center justify-between gap-3">
             <span className="flex-1 text-sm text-text-muted">Total à payer</span>
-            <span className="text-sm font-bold text-action">{formatFcfa(totalAmount)}</span>
+            <span className="min-w-0 text-right text-sm font-bold text-action">{formatFcfa(totalAmount)}</span>
           </div>
         </div>
 
@@ -160,7 +160,7 @@ function PaymentScreenInner() {
         </p>
       </div>
 
-      <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: 20, paddingRight: 20, paddingTop: 16, paddingBottom: safeBottom(20) }}>
+      <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
         <button
           type="button"
           disabled={paying}

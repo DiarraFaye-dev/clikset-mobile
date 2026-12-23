@@ -39,7 +39,7 @@ export function PhotoSourceSheet({ visible, onClose, onPickCamera, onPickLibrary
         className={`absolute inset-x-0 bottom-0 transition-transform duration-300 ${animateIn ? "translate-y-0" : "translate-y-full"}`}
       >
         <div
-          className="flex flex-col gap-3 bg-white px-5 pt-3"
+          className="flex flex-col gap-3 bg-white px-[clamp(16px,5vw,20px)] pt-3"
           style={{ borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: safeBottom(24) }}
         >
           <div className="flex items-center justify-center">

@@ -44,13 +44,13 @@ function QrScreenInner() {
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-      <div className="flex flex-1 flex-col gap-2.5" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: safeTop(16) }}>
+      <div className="flex flex-1 flex-col gap-2.5" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: safeTop(16) }}>
         <div className="flex flex-row items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#16a34a]">
             <CheckBadgeIcon size={24} />
           </div>
           <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-            <h1 className="text-[20px] font-bold text-secondary">Réservation confirmée</h1>
+            <h1 className="text-[clamp(18px,5vw,20px)] font-bold text-secondary">Réservation confirmée</h1>
             <p className="text-[13px] text-text-muted">Montrez ce QR à l&apos;agent à votre arrivée</p>
           </div>
         </div>
@@ -116,7 +116,7 @@ function QrScreenInner() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 border-t" style={{ borderColor: "#e1e8f5", paddingLeft: 20, paddingRight: 20, paddingTop: 16, paddingBottom: safeBottom(20) }}>
+      <div className="flex flex-col gap-3 border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
         <button
           type="button"
           onClick={() => router.replace("/home")}

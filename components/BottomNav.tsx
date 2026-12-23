@@ -70,14 +70,14 @@ function ProfileIcon() {
   );
 }
 
-// "Barre action" height: border-top 1 + paddingTop 16 + pill 54 + paddingBottom 18 = 89px, plus the device's safe area.
-export const BOTTOM_NAV_HEIGHT = "calc(89px + env(safe-area-inset-bottom, 0px))";
+// "Barre action" height: border-top 1 + paddingTop 22 + pill 54 + paddingBottom 24 = 101px, plus the device's safe area.
+export const BOTTOM_NAV_HEIGHT = "calc(101px + env(safe-area-inset-bottom, 0px))";
 
-const TABS: { id: NavTab; label: string; tabWidth: number }[] = [
-  { id: "home", label: "Accueil", tabWidth: 72 },
-  { id: "bookings", label: "Réservation", tabWidth: 76 },
-  { id: "subscription", label: "Abonnement", tabWidth: 78 },
-  { id: "profile", label: "Profil", tabWidth: 76 },
+const TABS: { id: NavTab; label: string }[] = [
+  { id: "home", label: "Accueil" },
+  { id: "bookings", label: "Réservation" },
+  { id: "subscription", label: "Abonnement" },
+  { id: "profile", label: "Profil" },
 ];
 
 const ROUTES: Record<NavTab, "/home" | "/stations" | "/subscription" | "/profile"> = {
@@ -99,14 +99,14 @@ export function BottomNav({ active, onPlaceholder }: BottomNavProps) {
 
   return (
     <div
-      className="fixed bottom-0 left-1/2 z-50 flex w-full max-w-[402px] -translate-x-1/2 items-center justify-center border-t border-[#e1e8f5] bg-white"
-      style={{ paddingTop: 16, paddingLeft: 20, paddingRight: 20, paddingBottom: safeBottom(18) }}
+      className="fixed bottom-0 left-1/2 z-50 flex w-full max-w-[430px] -translate-x-1/2 items-center justify-center border-t border-[#e1e8f5] bg-white"
+      style={{ paddingTop: 22, paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: safeBottom(24) }}
     >
       <div
         className="flex w-full flex-row items-center justify-center gap-[10px] overflow-hidden rounded-[27px] border border-[#dbeafe] bg-white"
-        style={{ paddingLeft: 24, paddingRight: 24, height: 54, maxWidth: 382 }}
+        style={{ paddingLeft: 24, paddingRight: 24, height: 54, width: "min(382px, 100%)" }}
       >
-        {TABS.map(({ id, label, tabWidth }) => {
+        {TABS.map(({ id, label }) => {
           const isActive = id === active;
           const route = ROUTES[id];
           return (
@@ -118,16 +118,16 @@ export function BottomNav({ active, onPlaceholder }: BottomNavProps) {
                 if (route) router.push(route);
                 else onPlaceholder(`Écran "${label}" à venir`);
               }}
-              className="flex flex-col items-center justify-center gap-1"
-              style={{ width: tabWidth, height: 46 }}
+              className="flex min-w-0 flex-1 flex-col items-center justify-center gap-1"
+              style={{ height: 46 }}
             >
               <div
-                className={`flex items-center justify-center rounded-full ${isActive ? "bg-[#dbeafe]" : ""}`}
+                className={`flex shrink-0 items-center justify-center rounded-full ${isActive ? "bg-[#dbeafe]" : ""}`}
                 style={{ width: 60, height: 30 }}
               >
                 <TabIcon id={id} />
               </div>
-              <span className="text-[10px] font-semibold text-action">{label}</span>
+              <span className="whitespace-nowrap text-[10px] font-semibold text-action">{label}</span>
             </button>
           );
         })}

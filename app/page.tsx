@@ -135,7 +135,7 @@ export default function SplashScreen() {
         style={{ opacity: showWelcome ? 1 : 0, transitionDuration: `${DISSOLVE_MS}ms` }}
       >
         <div
-          className="flex h-full flex-col items-center px-5"
+          className="flex h-full flex-col items-center px-[clamp(16px,5vw,20px)]"
           style={{ paddingTop: 220, paddingBottom: safeBottom(40) }}
         >
           <Logo width={LOGO_WIDTH} height={LOGO_HEIGHT} />

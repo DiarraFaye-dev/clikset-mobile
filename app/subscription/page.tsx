@@ -81,7 +81,7 @@ export default function SubscriptionScreen() {
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col overflow-hidden bg-bg-light">
-      <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+      <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
         <button
           type="button"
           onClick={() => router.back()}
@@ -89,12 +89,12 @@ export default function SubscriptionScreen() {
         >
           <ChevronLeft size={22} color="#0f1f3d" />
         </button>
-        <h1 className="flex-1 text-[20px] font-bold text-secondary">Abonnements</h1>
+        <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Abonnements</h1>
       </div>
 
       <div
         className="min-h-0 flex-1 overflow-y-auto"
-        style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 2, paddingBottom: safeBottom(84) }}
+        style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 2, paddingBottom: safeBottom(100) }}
       >
         <div className="flex flex-col gap-3.5">
           <p className="text-[13px] text-text-muted">
@@ -170,8 +170,8 @@ export default function SubscriptionScreen() {
 
       {/* Own fixed action bar, pinned to the bottom of the screen. */}
       <div
-        className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[402px] -translate-x-1/2 flex-col border-t border-border-light bg-bg-light"
-        style={{ paddingTop: 16, paddingBottom: safeBottom(16), paddingLeft: 20, paddingRight: 20 }}
+        className="fixed bottom-0 left-1/2 z-40 flex w-full max-w-[430px] -translate-x-1/2 flex-col border-t border-border-light bg-bg-light"
+        style={{ paddingTop: 22, paddingBottom: safeBottom(24), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)" }}
       >
         <button
           type="button"

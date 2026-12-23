@@ -14,7 +14,10 @@ export function AuthScreenLayout({ onBack, children, footer, topBarExtra }: Auth
     <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
       {topBarExtra}
 
-      <div className="relative shrink-0 flex flex-row items-center gap-3 px-5" style={{ paddingTop: safeTop(8) }}>
+      <div
+        className="relative shrink-0 flex flex-row items-center gap-3"
+        style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)" }}
+      >
         <button
           type="button"
           onClick={onBack}
@@ -27,12 +30,15 @@ export function AuthScreenLayout({ onBack, children, footer, topBarExtra }: Auth
 
       <div
         className="min-h-0 flex-1 overflow-y-auto"
-        style={{ paddingLeft: 20, paddingRight: 20, paddingBottom: 20, paddingTop: 14 }}
+        style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 20, paddingTop: 14 }}
       >
         {children}
       </div>
 
-      <div className="shrink-0 border-t border-border-light bg-white px-5 pt-4" style={{ paddingBottom: safeBottom(16) }}>
+      <div
+        className="shrink-0 border-t border-border-light bg-white"
+        style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}
+      >
         {footer}
       </div>
     </div>

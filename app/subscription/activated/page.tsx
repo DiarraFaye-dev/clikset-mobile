@@ -28,7 +28,7 @@ function SubscriptionActivatedScreenInner() {
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-      <div className="flex flex-1 flex-col gap-4" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: safeTop(16) }}>
+      <div className="flex flex-1 flex-col gap-4" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: safeTop(16) }}>
         <Notification
           title={`Abonnement activé · ${formatFcfa(priceAmount)}`}
           time="maintenant"
@@ -39,29 +39,29 @@ function SubscriptionActivatedScreenInner() {
           <div className="flex h-[88px] w-[88px] items-center justify-center rounded-full bg-[#16a34a]">
             <BigCheckIcon />
           </div>
-          <h1 className="text-center text-2xl font-bold text-secondary">Abonnement activé</h1>
+          <h1 className="text-center text-[clamp(20px,6vw,24px)] font-bold text-secondary">Abonnement activé</h1>
           <p className="text-center text-sm text-text-muted">Vos {washes} lavages du mois sont disponibles.</p>
 
           <div className="flex w-full flex-col gap-2.5 rounded-2xl border border-border-light bg-white p-4">
-            <div className="flex flex-row items-center gap-2">
+            <div className="flex flex-row items-center justify-between gap-3">
               <span className="flex-1 text-sm text-text-muted">Formule</span>
-              <span className="text-sm font-semibold text-secondary">{planName}</span>
+              <span className="min-w-0 text-right text-sm font-semibold text-secondary">{planName}</span>
             </div>
             <div className="h-px bg-border-light" />
-            <div className="flex flex-row items-center gap-2">
+            <div className="flex flex-row items-center justify-between gap-3">
               <span className="flex-1 text-sm text-text-muted">Prochain renouvellement</span>
-              <span className="text-sm font-semibold text-secondary">{renewalLabel}</span>
+              <span className="min-w-0 text-right text-sm font-semibold text-secondary">{renewalLabel}</span>
             </div>
             <div className="h-px bg-border-light" />
-            <div className="flex flex-row items-center gap-2">
+            <div className="flex flex-row items-center justify-between gap-3">
               <span className="flex-1 text-sm text-text-muted">Montant payé ({method})</span>
-              <span className="text-sm font-bold text-action">{formatFcfa(priceAmount)}</span>
+              <span className="min-w-0 text-right text-sm font-bold text-action">{formatFcfa(priceAmount)}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: 20, paddingRight: 20, paddingTop: 16, paddingBottom: safeBottom(20) }}>
+      <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
         <button type="button" onClick={() => router.replace("/home")} className="flex w-full items-center justify-center rounded-[14px] bg-action py-4">
           <span className="text-base font-semibold text-white">Retour à l&apos;accueil</span>
         </button>

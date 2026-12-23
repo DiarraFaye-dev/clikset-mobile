@@ -48,7 +48,7 @@ export default function AddVehicleScreen() {
   return (
     <>
       <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
           <button
             type="button"
             onClick={goBack}
@@ -56,10 +56,10 @@ export default function AddVehicleScreen() {
           >
             <ChevronLeft size={22} color="#0f1f3d" />
           </button>
-          <h1 className="flex-1 text-[20px] font-bold text-secondary">Ajouter un véhicule</h1>
+          <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Ajouter un véhicule</h1>
         </div>
 
-        <div className="flex-1 overflow-y-auto" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 10, paddingBottom: 16 }}>
+        <div className="flex-1 overflow-y-auto" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: 16 }}>
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-2">
               <span className="text-sm font-semibold text-secondary">Photo du véhicule</span>
@@ -139,7 +139,7 @@ export default function AddVehicleScreen() {
           </div>
         </div>
 
-        <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: 20, paddingRight: 20, paddingTop: 16, paddingBottom: safeBottom(20) }}>
+        <div className="border-t" style={{ borderColor: "#e1e8f5", paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 22, paddingBottom: safeBottom(24) }}>
           <button
             type="button"
             disabled={!canSave}

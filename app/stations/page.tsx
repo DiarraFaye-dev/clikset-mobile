@@ -20,7 +20,7 @@ export default function StationsScreen() {
   return (
     <>
       <div className="flex min-h-dvh flex-1 flex-col overflow-hidden bg-bg-light">
-        <div className="flex flex-col gap-2" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20 }}>
+        <div className="flex flex-col gap-2" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)" }}>
           <div className="flex flex-row items-center gap-3">
             <button
               type="button"
@@ -29,7 +29,7 @@ export default function StationsScreen() {
             >
               <ChevronLeft size={22} color="#0f1f3d" />
             </button>
-            <h1 className="flex-1 text-[18px] font-bold text-secondary">Choisir une station</h1>
+            <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Choisir une station</h1>
           </div>
 
           <div className="flex flex-row items-center gap-1.5">
@@ -40,7 +40,7 @@ export default function StationsScreen() {
 
         <div
           className="min-h-0 flex-1 overflow-y-auto"
-          style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 10, paddingBottom: `calc(${BOTTOM_NAV_HEIGHT} + 16px)` }}
+          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: `calc(${BOTTOM_NAV_HEIGHT} + 16px)` }}
         >
           <div className="flex flex-col gap-3.5">
             <div className="flex flex-row items-center gap-2 rounded-[14px] border border-border-light bg-white px-3.5 py-3">
@@ -72,7 +72,7 @@ export default function StationsScreen() {
                 href={`/stations/${station.id}`}
                 className="flex flex-col gap-2 rounded-2xl border border-border-light bg-white p-3.5 active:opacity-90"
               >
-                <div className="relative h-[92px] w-full overflow-hidden rounded-xl">
+                <div className="relative aspect-[18/5] w-full overflow-hidden rounded-xl">
                   <Image src={station.photo} alt={station.name} fill className="object-cover" />
                 </div>
 

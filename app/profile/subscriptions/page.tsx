@@ -24,7 +24,7 @@ export default function SubscriptionHistoryScreen() {
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-      <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+      <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
         <button
           type="button"
           onClick={() => router.back()}
@@ -32,10 +32,10 @@ export default function SubscriptionHistoryScreen() {
         >
           <ChevronLeft size={22} color="#0f1f3d" />
         </button>
-        <h1 className="flex-1 text-[20px] font-bold text-secondary">Mes abonnements</h1>
+        <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Mes abonnements</h1>
       </div>
 
-      <div className="flex flex-col gap-2.5" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 10 }}>
+      <div className="flex flex-col gap-2.5" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10 }}>
         {HISTORY.map((item) => (
           <div key={item.id} className="flex flex-row items-center gap-3 rounded-2xl border border-border-light bg-white p-3.5">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#dbeafe]">

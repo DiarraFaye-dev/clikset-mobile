@@ -48,17 +48,17 @@ export default function ArchivedTicketsScreen() {
   return (
     <>
       <div className="flex min-h-dvh flex-1 flex-col bg-bg-light">
-        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
           <Link
             href="/profile"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-border-light bg-white active:opacity-80"
           >
             <ChevronLeft size={22} color="#0f1f3d" />
           </Link>
-          <h1 className="flex-1 text-[20px] font-bold text-secondary">Tickets archivés</h1>
+          <h1 className="flex-1 text-[clamp(18px,5vw,20px)] font-bold text-secondary">Tickets archivés</h1>
         </div>
 
-        <div className="flex-1 overflow-y-auto" style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 2, paddingBottom: 16 }}>
+        <div className="flex-1 overflow-y-auto" style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 2, paddingBottom: 16 }}>
           <div className="flex flex-col gap-2.5">
             {justDeleted ? (
               <div className="rounded-2xl bg-[#dcfce7] px-3.5 py-2.5">
@@ -126,7 +126,7 @@ export default function ArchivedTicketsScreen() {
           <div onClick={() => setPendingDeleteId(null)} className="absolute inset-0" style={{ backgroundColor: "#0f1f3d8c" }} />
           <div className="absolute inset-x-0 bottom-0">
             <div
-              className="flex flex-col gap-3 bg-white px-5 pt-6"
+              className="flex flex-col gap-3 bg-white px-[clamp(16px,5vw,20px)] pt-6"
               style={{ borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingBottom: safeBottom(28) }}
             >
               <h2 className="text-xl font-bold text-secondary">Supprimer ce ticket ?</h2>

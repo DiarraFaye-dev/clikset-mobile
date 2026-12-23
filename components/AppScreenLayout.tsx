@@ -15,7 +15,12 @@ export function AppScreenLayout({ active, children, onPlaceholder }: AppScreenLa
     <div className="flex min-h-dvh flex-1 flex-col overflow-hidden bg-white">
       <div
         className="min-h-0 flex-1 overflow-y-auto"
-        style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: BOTTOM_NAV_HEIGHT }}
+        style={{
+          paddingTop: safeTop(8),
+          paddingLeft: "clamp(16px, 5vw, 20px)",
+          paddingRight: "clamp(16px, 5vw, 20px)",
+          paddingBottom: BOTTOM_NAV_HEIGHT,
+        }}
       >
         {children}
       </div>

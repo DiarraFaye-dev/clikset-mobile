@@ -33,22 +33,22 @@ export default function StationDetailScreen() {
   return (
     <>
       <div className="flex min-h-dvh flex-1 flex-col overflow-hidden bg-bg-light">
-        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: 20, paddingRight: 20, paddingBottom: 8 }}>
+        <div className="flex flex-row items-center gap-3" style={{ paddingTop: safeTop(8), paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingBottom: 8 }}>
           <Link
             href="/stations"
             className="flex h-10 w-10 items-center justify-center rounded-full border border-border-light bg-white active:opacity-80"
           >
             <ChevronLeft size={22} color="#0f1f3d" />
           </Link>
-          <h1 className="flex-1 truncate text-[20px] font-bold text-secondary">{station.name}</h1>
+          <h1 className="flex-1 truncate text-[clamp(18px,5vw,20px)] font-bold text-secondary">{station.name}</h1>
         </div>
 
         <div
           className="min-h-0 flex-1 overflow-y-auto"
-          style={{ paddingLeft: 20, paddingRight: 20, paddingTop: 10, paddingBottom: BOTTOM_NAV_HEIGHT }}
+          style={{ paddingLeft: "clamp(16px, 5vw, 20px)", paddingRight: "clamp(16px, 5vw, 20px)", paddingTop: 10, paddingBottom: BOTTOM_NAV_HEIGHT }}
         >
           <div className="flex flex-col gap-4">
-            <div className="relative h-[140px] w-full overflow-hidden rounded-2xl">
+            <div className="relative aspect-[13/5] w-full overflow-hidden rounded-2xl">
               <Image src={station.photo} alt={station.name} fill className="object-cover" />
             </div>
 
